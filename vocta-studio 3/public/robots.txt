@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://voctastudio.ro/sitemap-index.xml

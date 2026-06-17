@@ -1,0 +1,73 @@
+---
+import { getCollection } from 'astro:content';
+import Base from '../layouts/Base.astro';
+
+const projects = (await getCollection('portfolio')).sort((a, b) => a.data.order - b.data.order);
+const categories = ['Toate', ...new Set(projects.map((p) => p.data.category))];
+---
+<Base title="Portofoliu — VOCTA STUDIO" description="Proiecte foto și video realizate de VOCTA STUDIO în București." path="portofoliu">
+  <section class="port-head">
+    <div class="wrap center">
+      <h1>Portofoliu</h1>
+      <p class="lead">O selecție de proiecte comerciale, de eveniment, portret și produs.</p>
+      <div class="filters">
+        {categories.map((c) => (
+          <button class="filter-btn" data-cat={c}>{c}</button>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section class="port-grid-sec">
+    <div class="wrap">
+      <div class="port-grid">
+        {projects.map((p) => (
+          <article class="port-card" data-cat={p.data.category}>
+            <div class="port-img" style={`background-image:url(${p.data.cover})`}></div>
+            <div class="port-meta">
+              <span class="muted cat">{p.data.category}{p.data.year ? ` · ${p.data.year}` : ''}</span>
+              <h3>{p.data.title}</h3>
+              {p.data.client && <span class="muted client">{p.data.client}</span>}
+            </div>
+          </article>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <script>
+    const buttons = document.querySelectorAll('.filter-btn');
+    const cards = document.querySelectorAll('.port-card');
+    buttons[0]?.classList.add('active');
+    buttons.forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const cat = btn.dataset.cat;
+        buttons.forEach((b) => b.classList.remove('active'));
+        btn.classList.add('active');
+        cards.forEach((card) => {
+          const show = cat === 'Toate' || card.dataset.cat === cat;
+          card.style.display = show ? '' : 'none';
+        });
+      });
+    });
+  </script>
+
+  <style>
+    .center { text-align: center; }
+    .port-head { padding-bottom: 2rem; }
+    .port-head h1 { font-size: clamp(2.6rem, 7vw, 4.4rem); font-weight: 600; margin-bottom: 1.2rem; letter-spacing: -0.03em; }
+    .lead { font-size: clamp(1.1rem, 2vw, 1.3rem); color: var(--muted); max-width: 42ch; margin: 0 auto; line-height: 1.4; }
+    .filters { display: flex; flex-wrap: wrap; gap: 0.6rem; justify-content: center; margin-top: 2.5rem; }
+    .filter-btn { font-size: 0.92rem; font-family: var(--font); padding: 0.5rem 1.2rem; background: var(--bg-alt); color: var(--text); border: none; border-radius: 980px; cursor: pointer; transition: all 0.2s; }
+    .filter-btn:hover { background: #e8e8ed; }
+    .filter-btn.active { background: var(--accent); color: #fff; }
+    .port-grid-sec { padding-top: 1rem; }
+    .port-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 2.2rem; }
+    .port-img { aspect-ratio: 4/5; background-size: cover; background-position: center; border-radius: 18px; transition: transform 0.3s; }
+    .port-card:hover .port-img { transform: scale(1.01); }
+    .port-meta { padding: 1.1rem 0.3rem 0; }
+    .cat { font-size: 0.85rem; }
+    .port-meta h3 { font-size: 1.3rem; margin: 0.2rem 0; font-weight: 600; }
+    .client { font-size: 0.9rem; }
+  </style>
+</Base>

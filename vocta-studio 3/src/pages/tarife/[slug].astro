@@ -1,0 +1,61 @@
+---
+import { getCollection, getEntry } from 'astro:content';
+import Base from '../../layouts/Base.astro';
+
+export async function getStaticPaths() {
+  const pricing = await getCollection('pricing');
+  return pricing.map((p) => ({ params: { slug: p.id } }));
+}
+
+const { slug } = Astro.params;
+const entry = await getEntry('pricing', slug);
+const data = entry.data;
+const studio = (await getEntry('studio', 'info')).data;
+---
+<Base title={`${data.title} — VOCTA STUDIO`} description={data.intro} path={`tarife/${slug}`}>
+  <section class="p-head">
+    <div class="wrap center">
+      <p class="eyebrow center"><a href="/tarife" class="back">‹ Tarife</a></p>
+      <h1>{data.title}</h1>
+      <p class="lead">{data.intro}</p>
+    </div>
+  </section>
+
+  <section class="p-list-sec">
+    <div class="wrap">
+      <div class="p-list">
+        {data.items.map((item) => (
+          <div class="p-row">
+            <div class="p-row-main">
+              <h3>{item.label}</h3>
+              {item.detail && <p class="muted">{item.detail}</p>}
+            </div>
+            <span class="p-price">{item.price}</span>
+          </div>
+        ))}
+      </div>
+      {data.note && <p class="p-note muted">{data.note}</p>}
+      <div class="center">
+        <a href={`mailto:${studio.email}`} class="btn">Cere o ofertă</a>
+      </div>
+    </div>
+  </section>
+
+  <style>
+    .center { text-align: center; }
+    .back { color: var(--muted); }
+    .back:hover { color: var(--text); }
+    .p-head h1 { font-size: clamp(2.4rem, 6vw, 4rem); font-weight: 600; margin: 0.6rem 0 1.2rem; letter-spacing: -0.03em; }
+    .lead { font-size: clamp(1.05rem, 2vw, 1.25rem); color: var(--muted); max-width: 48ch; margin: 0 auto; line-height: 1.45; }
+    .p-list-sec { padding-top: 1rem; }
+    .p-list { max-width: 680px; margin: 0 auto; }
+    .p-row { display: flex; justify-content: space-between; align-items: baseline; gap: 2rem; padding: 1.6rem 0; border-top: 1px solid var(--line); }
+    .p-row:last-child { border-bottom: 1px solid var(--line); }
+    .p-row-main h3 { font-size: 1.25rem; font-weight: 600; }
+    .p-row-main p { font-size: 0.92rem; margin-top: 0.2rem; }
+    .p-price { font-size: 1.3rem; font-weight: 600; white-space: nowrap; }
+    .p-note { max-width: 680px; margin: 1.8rem auto 0; font-size: 0.9rem; text-align: center; }
+    .btn { display: inline-block; background: var(--accent); color: #fff; font-size: 1rem; padding: 0.8rem 1.6rem; border-radius: 980px; margin-top: 2.6rem; transition: opacity 0.2s; }
+    .btn:hover { opacity: 0.85; }
+  </style>
+</Base>

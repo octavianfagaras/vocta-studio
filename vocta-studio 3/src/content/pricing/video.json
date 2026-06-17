@@ -1,0 +1,10 @@
+{
+  "title": "Tarife video",
+  "intro": "Producție video, majoritatea proiectelor sunt cotate individual. Mai jos, prețuri de pornire orientative.",
+  "note": "Prețurile sunt orientative și variază în funcție de proiect. Pentru o ofertă exactă, scrie-ne.",
+  "items": [
+    { "label": "Conținut social", "price": "de la 0 €", "detail": "Reels / TikTok, pachet de clipuri." },
+    { "label": "Film de brand", "price": "de la 0 €", "detail": "Concept, filmare și montaj." },
+    { "label": "Producție comercială", "price": "la cerere", "detail": "Proiecte complexe, cotate individual." }
+  ]
+}

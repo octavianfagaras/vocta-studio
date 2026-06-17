@@ -1,0 +1,10 @@
+{
+  "title": "Tarife foto",
+  "intro": "Fotografie, majoritatea proiectelor sunt cotate individual. Mai jos, prețuri de pornire orientative.",
+  "note": "Prețurile sunt orientative și variază în funcție de proiect. Pentru o ofertă exactă, scrie-ne.",
+  "items": [
+    { "label": "Fotografie de produs", "price": "de la 0 €", "detail": "Per produs sau pe pachet." },
+    { "label": "Ghost mannequin", "price": "de la 0 €", "detail": "Pentru fashion și e-commerce." },
+    { "label": "Editorial / portret", "price": "de la 0 €", "detail": "Sesiune în studio sau pe locație." }
+  ]
+}

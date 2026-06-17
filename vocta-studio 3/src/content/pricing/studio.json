@@ -1,0 +1,10 @@
+{
+  "title": "Tarife studio",
+  "intro": "Închiriere spațiu de filmare în București. Toate tarifele sunt fără TVA.",
+  "note": "Prețurile nu includ TVA. Pentru producții mai mari sau rezervări recurente, scrie-ne pentru o ofertă.",
+  "items": [
+    { "label": "Tarif orar", "price": "65 € / oră", "detail": "Ideal pentru sesiuni scurte." },
+    { "label": "Jumătate de zi", "price": "250 €", "detail": "4 ore de filmare." },
+    { "label": "Zi întreagă", "price": "450 €", "detail": "Pentru producții complete." }
+  ]
+}

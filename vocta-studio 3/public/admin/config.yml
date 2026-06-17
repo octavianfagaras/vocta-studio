@@ -1,0 +1,144 @@
+# ============================================================
+#  CONFIGURARE EDITOR VOCTA STUDIO
+#  Aici sunt definite câmpurile pe care le poți edita din browser.
+#  În mod normal nu trebuie să modifici acest fișier.
+# ============================================================
+
+backend:
+  name: git-gateway
+  branch: main
+
+# Unde se salvează imaginile încărcate din editor
+media_folder: "public/images"
+public_folder: "/images"
+
+# Limba interfeței
+locale: "ro"
+
+collections:
+  # -------- DATE STUDIO (un singur fișier) --------
+  - name: "studio"
+    label: "Date studio"
+    files:
+      - name: "info"
+        label: "Informații studio"
+        file: "src/content/studio/info.json"
+        fields:
+          - { name: "name", label: "Nume studio", widget: "string" }
+          - { name: "tagline", label: "Slogan (titlul mare de pe prima pagină)", widget: "string" }
+          - { name: "intro", label: "Text introductiv", widget: "text" }
+          - { name: "location", label: "Locație", widget: "string" }
+          - { name: "email", label: "Email", widget: "string" }
+          - { name: "phone", label: "Telefon", widget: "string", required: false }
+          - { name: "instagram", label: "Instagram (doar numele de utilizator)", widget: "string", required: false }
+          - name: "facilities"
+            label: "Facilități"
+            widget: "list"
+            fields:
+              - { name: "label", label: "Titlu facilitate", widget: "string" }
+              - { name: "detail", label: "Descriere", widget: "text" }
+
+  # -------- SPAȚIILE STUDIOULUI --------
+  - name: "spaces"
+    label: "Spațiile studioului"
+    folder: "src/content/spaces"
+    create: true
+    extension: "md"
+    format: "frontmatter"
+    slug: "{{slug}}"
+    summary: "{{title}}"
+    fields:
+      - { name: "title", label: "Nume spațiu", widget: "string" }
+      - { name: "summary", label: "Descriere scurtă", widget: "text" }
+      - { name: "dimensions", label: "Dimensiuni", widget: "string", default: "6 × 6 × 4,5 m" }
+      - { name: "cover", label: "Imagine", widget: "image" }
+      - { name: "order", label: "Ordine afișare (1 = primul)", widget: "number", default: 99 }
+      - { name: "body", label: "Detalii (opțional)", widget: "markdown", required: false }
+
+  # -------- SERVICII --------
+  - name: "services"
+    label: "Servicii"
+    folder: "src/content/services"
+    create: true
+    extension: "md"
+    format: "frontmatter"
+    slug: "{{slug}}"
+    summary: "{{title}}"
+    fields:
+      - { name: "title", label: "Nume serviciu", widget: "string" }
+      - { name: "summary", label: "Descriere scurtă", widget: "text" }
+      - { name: "order", label: "Ordine afișare", widget: "number", default: 99 }
+      - name: "includes"
+        label: "Ce include"
+        widget: "list"
+        field: { name: "item", label: "Punct", widget: "string" }
+      - { name: "body", label: "Detalii (opțional)", widget: "markdown", required: false }
+
+  # -------- PORTOFOLIU --------
+  - name: "portfolio"
+    label: "Portofoliu"
+    folder: "src/content/portfolio"
+    create: true
+    extension: "md"
+    format: "frontmatter"
+    slug: "{{slug}}"
+    summary: "{{title}}"
+    fields:
+      - { name: "title", label: "Titlu proiect", widget: "string" }
+      - { name: "client", label: "Client", widget: "string", required: false }
+      - name: "category"
+        label: "Categorie"
+        widget: "select"
+        options: ["Comercial", "Evenimente", "Portret", "Produs"]
+      - { name: "cover", label: "Imagine", widget: "image" }
+      - { name: "year", label: "An", widget: "number", required: false }
+      - { name: "order", label: "Ordine afișare", widget: "number", default: 99 }
+      - { name: "featured", label: "Afișează pe prima pagină?", widget: "boolean", default: false }
+      - { name: "body", label: "Descriere (opțional)", widget: "markdown", required: false }
+
+  # -------- TARIFE --------
+  - name: "pricing"
+    label: "Tarife"
+    files:
+      - name: "studio"
+        label: "Tarife studio"
+        file: "src/content/pricing/studio.json"
+        fields:
+          - { name: "title", label: "Titlu pagină", widget: "string" }
+          - { name: "intro", label: "Text introductiv", widget: "text" }
+          - { name: "note", label: "Notă (jos de tot)", widget: "text", required: false }
+          - name: "items"
+            label: "Prețuri"
+            widget: "list"
+            fields:
+              - { name: "label", label: "Denumire", widget: "string" }
+              - { name: "price", label: "Preț", widget: "string" }
+              - { name: "detail", label: "Detaliu", widget: "string", required: false }
+      - name: "video"
+        label: "Tarife video"
+        file: "src/content/pricing/video.json"
+        fields:
+          - { name: "title", label: "Titlu pagină", widget: "string" }
+          - { name: "intro", label: "Text introductiv", widget: "text" }
+          - { name: "note", label: "Notă", widget: "text", required: false }
+          - name: "items"
+            label: "Prețuri"
+            widget: "list"
+            fields:
+              - { name: "label", label: "Denumire", widget: "string" }
+              - { name: "price", label: "Preț", widget: "string" }
+              - { name: "detail", label: "Detaliu", widget: "string", required: false }
+      - name: "foto"
+        label: "Tarife foto"
+        file: "src/content/pricing/foto.json"
+        fields:
+          - { name: "title", label: "Titlu pagină", widget: "string" }
+          - { name: "intro", label: "Text introductiv", widget: "text" }
+          - { name: "note", label: "Notă", widget: "text", required: false }
+          - name: "items"
+            label: "Prețuri"
+            widget: "list"
+            fields:
+              - { name: "label", label: "Denumire", widget: "string" }
+              - { name: "price", label: "Preț", widget: "string" }
+              - { name: "detail", label: "Detaliu", widget: "string", required: false }

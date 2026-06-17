@@ -1,0 +1,15 @@
+{
+  "name": "VOCTA STUDIO",
+  "tagline": "Studio foto și video în București",
+  "intro": "Spațiu de producție cu cinci zone de filmare, blackout complet și acces facil pentru echipamente. Fotografie și video, de la portret la produs.",
+  "location": "București, România",
+  "email": "hello@voctastudio.ro",
+  "phone": "+40 700 000 000",
+  "instagram": "voctastudio",
+  "facilities": [
+    { "label": "Blackout complet", "detail": "Draperii opace pe toate zonele, pentru control total al luminii." },
+    { "label": "3 locuri de parcare", "detail": "Chiar în fața intrării, pentru încărcare și descărcare rapidă." },
+    { "label": "Lift industrial", "detail": "Lift mare lângă rampa de descărcare, pentru echipamente și decoruri." },
+    { "label": "Acces facil", "detail": "Rampă de descărcare la nivel, fără trepte până în studio." }
+  ]
+}
